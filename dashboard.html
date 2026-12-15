@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - متجري برو</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Cairo', sans-serif; }</style>
+</head>
+<body class="bg-gray-50 dark:bg-slate-900 text-gray-800 dark:text-slate-100 min-h-screen flex flex-col">
+    <header class="bg-white dark:bg-slate-800 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-emerald-600">لوحة إدارة المتجر</h1>
+            <a href="index.html" class="text-sm font-semibold text-gray-600 dark:text-slate-300">العودة للمتجر</a>
+        </div>
+    </header>
+    <main class="flex-1 container mx-auto px-4 py-8 max-w-4xl">
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm mb-8">
+            <h3 class="text-lg font-bold mb-4">إضافة منتج جديد</h3>
+            <form onsubmit="addProduct(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <input type="text" id="p-name" placeholder="اسم المنتج" required class="px-4 py-2 border dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900">
+                <input type="number" id="p-price" placeholder="السعر (ج.م)" required class="px-4 py-2 border dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900">
+                <select id="p-category" class="px-4 py-2 border dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900">
+                    <option value="electronics">إلكترونيات</option>
+                    <option value="clothing">ملابس</option>
+                </select>
+                <button type="submit" class="md:col-span-3 bg-emerald-600 text-white py-2 rounded-lg font-bold hover:bg-emerald-700 transition">إضافة المنتج</button>
+            </form>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm">
+            <h3 class="text-lg font-bold mb-4">المنتجات الحالية</h3>
+            <div id="admin-products-list" class="space-y-4">
+                <!-- ديناميكي -->
+            </div>
+        </div>
+    </main>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
